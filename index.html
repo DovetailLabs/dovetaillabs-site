@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dovetail Labs | Professional Business Email &amp; Domain Setup in Cincinnati</title>
+<meta name="description" content="Professional email on your own domain, set up securely in one visit. Fixed-price packages for local Cincinnati trades and small businesses. You own everything.">
+<!--
+  TODO before publishing (search for [BRACKETS]):
+  1. Prices:  [PRICE] in the three package cards
+  2. Contact: [PHONE] and evan@dovetaillabsllc.com
+  3. Logo:    replace the text mark in the header/footer with your logo file if you like
+  4. Optional: add a contact form service (Formspree, Cloudflare Pages Forms) instead of mailto
+-->
+<style>
+  :root{
+    --ink:#1d2330;
+    --muted:#566074;
+    --bg:#fbf8f3;
+    --card:#ffffff;
+    --line:#e6dfd3;
+    --wood:#a8602a;
+    --wood-dark:#7e4519;
+    --slate:#1d2a3a;
+    --accent:#2f7d6d;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--wood-dark)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .skip{position:absolute;left:-999px}
+  .skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;border-radius:8px;z-index:10}
+
+  header.site{
+    position:sticky;top:0;z-index:5;
+    background:rgba(251,248,243,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;letter-spacing:.2px}
+  .mark{
+    width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(135deg,var(--wood),var(--wood-dark));
+    display:grid;place-items:center;color:#fff;font-size:18px;
+  }
+  nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-size:15px}
+  nav a:hover{color:var(--ink)}
+  @media (max-width:640px){ nav .hide-sm{display:none} }
+
+  .btn{
+    display:inline-block;padding:12px 20px;border-radius:10px;
+    background:var(--wood);color:#fff;text-decoration:none;font-weight:600;
+    border:2px solid var(--wood);
+  }
+  .btn:hover{background:var(--wood-dark);border-color:var(--wood-dark)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+
+  .hero{padding:64px 0 48px}
+  .eyebrow{color:var(--wood-dark);font-weight:700;font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
+  h1{font-size:clamp(32px,5vw,50px);line-height:1.1;margin:10px 0 16px;max-width:18ch}
+  .lead{font-size:19px;color:var(--muted);max-width:56ch}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:var(--muted);font-size:15px;padding:0;list-style:none}
+  .trust li::before{content:"\2713";color:var(--accent);font-weight:700;margin-right:8px}
+
+  section{padding:52px 0}
+  section.alt{background:#f3ede3;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(26px,3.4vw,34px);margin:0 0 10px;line-height:1.2}
+  .sub{color:var(--muted);max-width:60ch;margin:0 0 28px}
+
+  .grid3{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;
+  }
+  .card h3{margin:0 0 8px;font-size:19px}
+  .card p{margin:0;color:var(--muted)}
+
+  .pkg{display:flex;flex-direction:column}
+  .pkg.featured{border:2px solid var(--wood);position:relative}
+  .pkg .tag{
+    position:absolute;top:-13px;left:20px;background:var(--wood);color:#fff;
+    font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+    padding:4px 10px;border-radius:999px;
+  }
+  .price{font-size:30px;font-weight:800;margin:6px 0 2px}
+  .price small{font-size:14px;font-weight:500;color:var(--muted)}
+  .pkg ul{padding:0;margin:14px 0 18px;list-style:none;flex:1}
+  .pkg li{padding:6px 0 6px 26px;position:relative;color:var(--ink);font-size:15px}
+  .pkg li::before{content:"\2713";position:absolute;left:0;color:var(--accent);font-weight:700}
+  .pkg .btn{text-align:center}
+  .note{font-size:14px;color:var(--muted);margin-top:18px}
+
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+  ol.steps li{
+    counter-increment:s;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:16px 18px 16px 62px;position:relative;
+  }
+  ol.steps li::before{
+    content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;
+    border-radius:50%;background:var(--slate);color:#fff;display:grid;place-items:center;font-weight:700;
+  }
+  ol.steps strong{display:block}
+
+  .own{
+    background:var(--slate);color:#fff;border-radius:var(--radius);padding:26px;margin-top:22px;
+  }
+  .own h3{margin:0 0 6px}
+  .own p{margin:0;color:#d5dbe6}
+
+  .about{display:grid;gap:26px;grid-template-columns:1fr}
+  @media (min-width:800px){ .about{grid-template-columns:1.4fr 1fr} }
+  .facts{list-style:none;padding:0;margin:0}
+  .facts li{padding:10px 0;border-bottom:1px solid var(--line)}
+  .facts li:last-child{border-bottom:0}
+
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600}
+  details p{margin:10px 0 0;color:var(--muted)}
+
+  .contact{
+    text-align:center;background:linear-gradient(180deg,#f3ede3,#fbf8f3);
+  }
+  .contact .lead{margin:0 auto}
+  .contact .cta{justify-content:center}
+  .contact-lines{margin-top:18px;color:var(--muted)}
+
+  footer{padding:26px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Dovetail Labs home">
+      <span class="mark" aria-hidden="true">&#9698;</span>
+      <span>Dovetail Labs</span>
+    </a>
+    <nav aria-label="Main">
+      <a class="hide-sm" href="#packages">Packages</a>
+      <a class="hide-sm" href="#how">How it works</a>
+      <a class="hide-sm" href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div id="top" class="hero wrap">
+  <div class="eyebrow">Greater Cincinnati &middot; Small business IT</div>
+  <h1>A professional email address for your business. Set up right, once.</h1>
+  <p class="lead">
+    Customers trust <strong>you@yourbusiness.com</strong> more than a free Gmail address.
+    I set up your own domain, secure email, and your phone and computer in one visit, for a
+    fixed price. You own everything.
+  </p>
+  <div class="cta">
+    <a class="btn" href="mailto:evan@dovetaillabsllc.com?subject=Quote%20request">Get a free quote</a>
+    <a class="btn ghost" href="#packages">See packages</a>
+  </div>
+  <ul class="trust">
+    <li>Fixed price, no surprises</li>
+    <li>No contracts or lock-in</li>
+    <li>Your accounts, in your name</li>
+  </ul>
+</div>
+
+<section class="alt" aria-labelledby="why">
+  <div class="wrap">
+    <h2 id="why">Why a business email matters</h2>
+    <p class="sub">Most customers never say it out loud, but they notice.</p>
+    <div class="grid3">
+      <div class="card">
+        <h3>You look established</h3>
+        <p>An address at your own name tells customers, suppliers, and insurers that you run a real business.</p>
+      </div>
+      <div class="card">
+        <h3>Your emails arrive</h3>
+        <p>Proper email security records keep your quotes and invoices out of spam folders and make it harder for someone to pretend to be you.</p>
+      </div>
+      <div class="card">
+        <h3>Your accounts are protected</h3>
+        <p>Two-step sign-in and a clear recovery plan mean one stolen password does not take down your business.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="packages" aria-labelledby="pk">
+  <div class="wrap">
+    <h2 id="pk">Packages</h2>
+    <p class="sub">Pick the one that fits. Each is a one-time setup with a written guide you keep.</p>
+    <div class="grid3">
+
+      <div class="card pkg">
+        <h3>Starter</h3>
+        <div class="price">[PRICE] <small>one time</small></div>
+        <p>Get a professional address up and running.</p>
+        <ul>
+          <li>Domain registered in your name</li>
+          <li>Business email for 1&ndash;3 people</li>
+          <li>Set up on your phone and computer</li>
+          <li>Basic spam protection</li>
+          <li>Short login guide</li>
+          <li>7 days of help after setup</li>
+        </ul>
+        <a class="btn ghost" href="mailto:evan@dovetaillabsllc.com?subject=Starter%20package">Ask about Starter</a>
+      </div>
+
+      <div class="card pkg featured">
+        <span class="tag">Most popular</span>
+        <h3>Pro</h3>
+        <div class="price">[PRICE] <small>one time</small></div>
+        <p>Everything in Starter, secured properly.</p>
+        <ul>
+          <li>Business email for up to 5 people</li>
+          <li>Two-step sign-in on every account</li>
+          <li>Full email security setup (SPF, DKIM, DMARC)</li>
+          <li>Google or Microsoft business profile link</li>
+          <li>Complete login and recovery guide</li>
+          <li>30 days of help after setup</li>
+        </ul>
+        <a class="btn" href="mailto:evan@dovetaillabsllc.com?subject=Pro%20package">Ask about Pro</a>
+      </div>
+
+      <div class="card pkg">
+        <h3>Full Setup</h3>
+        <div class="price">Custom quote</div>
+        <p>For growing teams that share files and want a safety net.</p>
+        <ul>
+          <li>Everything in Pro, up to 10 people</li>
+          <li>Shared files and cloud storage</li>
+          <li>Basic backup of email and files</li>
+          <li>Device security check</li>
+          <li>30 days of help after setup</li>
+        </ul>
+        <a class="btn ghost" href="mailto:evan@dovetaillabsllc.com?subject=Full%20Setup%20quote">Request a quote</a>
+      </div>
+    </div>
+    <p class="note">
+      Your domain and the monthly email licenses (Google Workspace or Microsoft 365) are billed
+      by the provider directly to you. I do not mark them up.
+      Need help after the included window? Ongoing help is available per request or as a small monthly plan.
+    </p>
+  </div>
+</section>
+
+<section id="how" class="alt" aria-labelledby="hw">
+  <div class="wrap">
+    <h2 id="hw">How it works</h2>
+    <p class="sub">Usually done in one evening or weekend session.</p>
+    <ol class="steps">
+      <li><strong>Tell me about your business</strong> Your business name and who needs an email address.</li>
+      <li><strong>I find and register your domain</strong> Your preferred name, registered in your name.</li>
+      <li><strong>I set up the accounts, email, and security</strong> Done once, done correctly.</li>
+      <li><strong>I connect your phone and computer</strong> So it just works when you pick up your phone.</li>
+      <li><strong>You get a one-page guide</strong> Your logins, how to sign in, and what to do if something goes wrong.</li>
+    </ol>
+    <div class="own">
+      <h3>You own everything</h3>
+      <p>The domain and accounts are registered to you. I am added as a helper that you can remove at any time. If you ever want to work with someone else, you can, and the guide makes the handoff easy.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about" aria-labelledby="ab">
+  <div class="wrap about">
+    <div>
+      <h2 id="ab">About</h2>
+      <p>I'm Evan, the person behind Dovetail Labs. I have about ten years of hands-on IT experience, from user support and email and identity administration to networks and firewalls, and I started this to help local trades and small businesses get their basics right without paying for an IT department.</p>
+      <p>Most small businesses do not need a big contract. They need email that works, accounts that are secure, and someone who explains things in plain English. That is what I set up.</p>
+    </div>
+    <div class="card">
+      <ul class="facts">
+        <li><strong>Based in</strong><br>Greater Cincinnati, Ohio</li>
+        <li><strong>Certifications</strong><br>CompTIA A+, Fortinet NSE</li>
+        <li><strong>Specialty</strong><br>Microsoft 365, Google Workspace, email security, small-office networks</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="alt" aria-labelledby="faq">
+  <div class="wrap">
+    <h2 id="faq">Common questions</h2>
+    <details>
+      <summary>Is Google Workspace or Microsoft 365 better for me?</summary>
+      <p>Both work well. If you mostly use phones and Gmail already, Google Workspace is the easy move. If your customers send Word and Excel files or you use Outlook, Microsoft 365 fits better. I will recommend one during the quote and set up whichever you choose.</p>
+    </details>
+    <details>
+      <summary>I already have a domain or website. Can you use it?</summary>
+      <p>Yes. I connect email to the domain you already have and make sure your website keeps working.</p>
+    </details>
+    <details>
+      <summary>Can you move my existing Gmail messages?</summary>
+      <p>Yes, as an add-on. Ask about it in your quote request.</p>
+    </details>
+    <details>
+      <summary>What happens after setup?</summary>
+      <p>Every package includes a help window. After that you can call me when something comes up, sign up for a small monthly plan, or run it yourself using the guide.</p>
+    </details>
+  </div>
+</section>
+
+<section id="contact" class="contact" aria-labelledby="ct">
+  <div class="wrap">
+    <h2 id="ct">Get a free quote</h2>
+    <p class="lead">Tell me your business name and how many people need email. I will reply with a fixed price.</p>
+    <div class="cta">
+      <a class="btn" href="mailto:evan@dovetaillabsllc.com?subject=Quote%20request">Email me</a>
+      <a class="btn ghost" href="tel:[PHONE]">Call or text [PHONE]</a>
+    </div>
+    <p class="contact-lines">Serving Greater Cincinnati &middot; evan@dovetaillabsllc.com</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>&copy; Dovetail Labs LLC</span>
+    <span>Cincinnati, Ohio</span>
+  </div>
+</footer>
+</body>
+</html>
